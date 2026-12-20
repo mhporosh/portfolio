@@ -38,7 +38,7 @@ function Layout() {
 
   useEffect(() => {
     const profile = data?.profile;
-    if (profile) document.title = `${profile.name} — ${profile.title}`;
+    if (profile) document.title = `${profile.name} | ${profile.title}`;
   }, [data]);
 
   if (status === "loading") return <LoadingScreen />;

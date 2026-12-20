@@ -167,7 +167,7 @@ PROJECTS = [
     {
         "slug": "smart-air-cargo",
         "image_alt": "Smart Air Cargo Services homepage hero: Moving the World, Air, Sea, Land",
-        "title": "Smart Air Cargo – Freight Forwarding Management System",
+        "title": "Smart Air Cargo: Freight Forwarding Management System",
         "subtitle": "Shipment, customer and cargo tracking for a freight forwarder",
         "summary": (
             "Cargo management system that centralizes a freight forwarder's shipment operations, "

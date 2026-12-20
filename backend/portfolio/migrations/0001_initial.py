@@ -46,7 +46,7 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('degree', models.CharField(max_length=200)),
                 ('institution', models.CharField(max_length=200)),
-                ('period', models.CharField(blank=True, help_text='e.g. "2022 – 2026" or "2026".', max_length=50)),
+                ('period', models.CharField(blank=True, help_text='e.g. "2022 - 2026" or "2026".', max_length=50)),
                 ('result', models.CharField(blank=True, help_text='e.g. "CGPA: 3.26 / 4.00".', max_length=50)),
                 ('location', models.CharField(blank=True, max_length=150)),
                 ('description', models.TextField(blank=True)),

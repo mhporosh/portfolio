@@ -10,6 +10,8 @@ from pathlib import Path
 
 import dj_database_url
 from django.core.exceptions import ImproperlyConfigured
+from django.templatetags.static import static
+from django.urls import reverse_lazy
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -46,6 +48,7 @@ if os.environ.get("RENDER_EXTERNAL_URL"):
 # Application definition
 
 INSTALLED_APPS = [
+    "unfold",  # admin theme; must come before django.contrib.admin
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -76,7 +79,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -132,6 +135,7 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_DIRS = [BASE_DIR / "static"]
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
@@ -188,3 +192,98 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
+
+
+# Public portfolio site (used for "View site" links in the admin).
+PORTFOLIO_URL = os.environ.get(
+    "PORTFOLIO_URL", "http://localhost:5173" if DEBUG else "https://mhporosh.vercel.app"
+).rstrip("/")
+
+
+# Admin theme (Unfold), matched to the portfolio's slate + cyan palette.
+# OKLCH values mirror frontend/src/index.css.
+
+UNFOLD = {
+    "SITE_TITLE": "Admin",
+    "SITE_HEADER": "Admin",
+    "SITE_SUBHEADER": "Md. Mehedi Hasan Porash",
+    "SITE_SYMBOL": "terminal",
+    "SITE_URL": PORTFOLIO_URL,
+    "SITE_FAVICONS": [
+        {"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("admin-theme/favicon.svg")},
+    ],
+    "SHOW_HISTORY": True,
+    "SHOW_VIEW_ON_SITE": True,
+    "STYLES": [lambda request: static("admin-theme/admin.css")],
+    "DASHBOARD_CALLBACK": "portfolio.dashboard.dashboard_callback",
+    "COLORS": {
+        "base": {
+            "50": "oklch(98% .006 240)",
+            "100": "oklch(96% .01 240)",
+            "200": "oklch(91% .015 245)",
+            "300": "oklch(84% .02 248)",
+            "400": "oklch(72% .02 250)",
+            "500": "oklch(58% .025 250)",
+            "600": "oklch(46% .03 250)",
+            "700": "oklch(36% .025 250)",
+            "800": "oklch(27% .022 250)",
+            "900": "oklch(21% .02 250)",
+            "950": "oklch(15% .02 250)",
+        },
+        "primary": {
+            "50": "oklch(97% .02 205)",
+            "100": "oklch(94% .045 205)",
+            "200": "oklch(89% .08 205)",
+            "300": "oklch(84% .12 205)",
+            "400": "oklch(80% .15 205)",
+            "500": "oklch(72% .15 205)",
+            "600": "oklch(56% .13 210)",
+            "700": "oklch(48% .12 212)",
+            "800": "oklch(41% .1 214)",
+            "900": "oklch(35% .08 216)",
+            "950": "oklch(26% .06 218)",
+        },
+    },
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": False,
+        "navigation": [
+            {
+                "title": "Overview",
+                "items": [
+                    {"title": "Dashboard", "icon": "space_dashboard", "link": reverse_lazy("admin:index")},
+                    {"title": "View live site", "icon": "open_in_new", "link": PORTFOLIO_URL},
+                ],
+            },
+            {
+                "title": "Portfolio content",
+                "items": [
+                    {"title": "Profile", "icon": "badge", "link": reverse_lazy("admin:portfolio_profile_changelist")},
+                    {"title": "Projects", "icon": "folder_code", "link": reverse_lazy("admin:portfolio_project_changelist")},
+                    {"title": "Skills", "icon": "psychology", "link": reverse_lazy("admin:portfolio_skillcategory_changelist")},
+                    {"title": "Education", "icon": "school", "link": reverse_lazy("admin:portfolio_education_changelist")},
+                    {"title": "Activities", "icon": "emoji_events", "link": reverse_lazy("admin:portfolio_activity_changelist")},
+                ],
+            },
+            {
+                "title": "Inbox",
+                "items": [
+                    {
+                        "title": "Messages",
+                        "icon": "mail",
+                        "link": reverse_lazy("admin:portfolio_contactmessage_changelist"),
+                        "badge": "portfolio.dashboard.unread_messages_badge",
+                    },
+                ],
+            },
+            {
+                "title": "Access",
+                "collapsible": True,
+                "items": [
+                    {"title": "Users", "icon": "person", "link": reverse_lazy("admin:auth_user_changelist")},
+                    {"title": "Groups", "icon": "group", "link": reverse_lazy("admin:auth_group_changelist")},
+                ],
+            },
+        ],
+    },
+}
