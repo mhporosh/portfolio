@@ -36,6 +36,12 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 
+# Render provides the service's public hostname/URL; trust it automatically.
+if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
+    ALLOWED_HOSTS.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
+if os.environ.get("RENDER_EXTERNAL_URL"):
+    CSRF_TRUSTED_ORIGINS.append(os.environ["RENDER_EXTERNAL_URL"])
+
 
 # Application definition
 
@@ -55,6 +61,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -86,9 +93,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # Database
 # One URL for every environment, e.g.
-#   local MySQL:  mysql://root:password@localhost:3306/mhporosh_db
-#   hosted DB:    whatever connection URL the provider gives you
-# Switching to an online database later only means changing DATABASE_URL.
+#   local MySQL:        mysql://root:password@localhost:3306/mhporosh_db
+#   production (Neon):  postgresql://user:password@host/dbname?sslmode=require
 
 DATABASE_URL = os.environ.get("DATABASE_URL")
 if not DATABASE_URL:
@@ -97,7 +103,7 @@ if not DATABASE_URL:
         "(copy backend/.env.example to backend/.env)."
     )
 
-DATABASES = {"default": dj_database_url.parse(DATABASE_URL, conn_max_age=600)}
+DATABASES = {"default": dj_database_url.parse(DATABASE_URL, conn_max_age=600, conn_health_checks=True)}
 if DATABASES["default"]["ENGINE"] == "django.db.backends.mysql":
     DATABASES["default"].setdefault("OPTIONS", {}).setdefault("charset", "utf8mb4")
 
@@ -120,13 +126,34 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (admin CSS/JS) and uploaded media (photos, project images, CV)
+# Static files (admin CSS/JS) are served by WhiteNoise.
+# Uploaded media (photos, project images, CV) go to Cloudinary when
+# CLOUDINARY_URL is set (production), otherwise to the local media/ folder.
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+USE_CLOUDINARY = bool(os.environ.get("CLOUDINARY_URL"))
+
+STORAGES = {
+    "default": {
+        "BACKEND": (
+            "cloudinary_storage.storage.MediaCloudinaryStorage"
+            if USE_CLOUDINARY
+            else "django.core.files.storage.FileSystemStorage"
+        )
+    },
+    "staticfiles": {
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if DEBUG
+            else "whitenoise.storage.CompressedManifestStaticFilesStorage"
+        )
+    },
+}
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

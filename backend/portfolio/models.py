@@ -1,4 +1,15 @@
+from django.conf import settings
+from django.core.files.storage import default_storage
 from django.db import models
+
+
+def document_storage():
+    """PDFs must be stored as Cloudinary "raw" files (free plans block PDF images)."""
+    if settings.USE_CLOUDINARY:
+        from cloudinary_storage.storage import RawMediaCloudinaryStorage
+
+        return RawMediaCloudinaryStorage()
+    return default_storage
 
 
 class Profile(models.Model):
@@ -16,7 +27,12 @@ class Profile(models.Model):
         help_text='Hero animation: "I build ___". One phrase per line.',
     )
     photo = models.ImageField(upload_to="profile/", blank=True)
-    resume = models.FileField(upload_to="resume/", blank=True, help_text="CV file (PDF) for the Download CV button.")
+    resume = models.FileField(
+        upload_to="resume/",
+        storage=document_storage,
+        blank=True,
+        help_text="CV file (PDF) for the Download CV button.",
+    )
 
     location = models.CharField(max_length=150, blank=True)
     email = models.EmailField()
