@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light: cool cyan accents on a slate/paper base (OKLCH L C H) */
+    --background: 98% 0.006 240;
+    --foreground: 24% 0.025 240;
+    --card: 100% 0 0;
+    --card-foreground: 24% 0.025 240;
+    --primary: 24% 0.025 240;
+    --primary-foreground: 98% 0.006 240;
+    --muted: 55% 0.025 240;
+    --muted-foreground: 46% 0.035 240;
+    --accent: 54% 0.15 205;
+    --accent-foreground: 99% 0.005 240;
+    --border: 86% 0.025 240;
+    --input: 82% 0.03 240;
+    --ring: 54% 0.15 205;
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    /* Dark: deep slate with an electric cyan accent */
+    --background: 15% 0.02 250;
+    --foreground: 96% 0.01 240;
+    --card: 21% 0.02 250;
+    --card-foreground: 96% 0.01 240;
+    --primary: 96% 0.01 240;
+    --primary-foreground: 16% 0.02 240;
+    --muted: 76% 0.015 250;
+    --muted-foreground: 76% 0.015 250;
+    --accent: 78% 0.16 205;
+    --accent-foreground: 16% 0.02 240;
+    --border: 36% 0.025 250;
+    --input: 36% 0.025 250;
+    --ring: 78% 0.16 205;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: oklch(var(--background));
+    color: oklch(var(--foreground));
+  }
+}
+
+/* Dotted grid behind the hero */
+.hero-dot-grid {
+  background-image: radial-gradient(oklch(78% 0.16 205 / 0.45) 1px, transparent 1.5px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.hero-portrait-glow {
+  background: radial-gradient(ellipse, oklch(78% 0.16 205 / 0.2), transparent 68%);
+  filter: blur(20px);
+}
+
+/* Floating skill badges around the portrait */
+.hero-badge-0 { top: 4%; right: 0; }
+.hero-badge-1 { top: 20%; left: 0; }
+.hero-badge-2 { top: 40%; right: 0; }
+.hero-badge-3 { top: 62%; left: 0; }
+.hero-badge-4 { top: 79%; right: 0; }
+
+.hero-cursor {
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Terminal card with a slowly rotating gradient border */
+@property --terminal-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.terminal-border {
+  padding: 1px;
+  background: conic-gradient(
+    from var(--terminal-angle),
+    oklch(var(--accent) / 0.12),
+    oklch(var(--accent) / 0.95) 18%,
+    oklch(var(--accent) / 0.2) 34%,
+    oklch(var(--accent) / 0.12) 52%,
+    oklch(var(--accent) / 0.85) 72%,
+    oklch(var(--accent) / 0.12)
+  );
+  box-shadow:
+    0 24px 60px -30px oklch(16% 0.08 235 / 0.55),
+    0 0 34px -18px oklch(var(--accent) / 0.55);
+  animation: terminal-spin 7s linear infinite;
+}
+
+@keyframes terminal-spin {
+  to { --terminal-angle: 360deg; }
+}
+
+.terminal-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.terminal-scroll::-webkit-scrollbar-thumb { background: oklch(40% 0.08 240); border-radius: 3px; }
+
+/* Page and section entrance */
+.route-enter {
+  animation: route-enter 240ms ease-out both;
+}
+
+@keyframes route-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[data-reveal] {
+  transition:
+    opacity 600ms ease,
+    translate 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+[data-revealed="false"] {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .route-enter, .hero-cursor, .terminal-border { animation: none; }
+  [data-reveal] { transition: none; }
+  [data-revealed="false"] { opacity: 1; translate: none; }
+}

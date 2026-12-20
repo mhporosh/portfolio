@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Md. Mehedi Hasan Porash — Software Engineer</title>
+    <meta
+      name="description"
+      content="Md. Mehedi Hasan Porash: Software Engineer and Backend Developer building REST APIs and full-stack web apps with Django, Django REST Framework and React."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Md. Mehedi Hasan Porash — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Backend Developer (Django) building REST APIs, full-stack web apps and AI-powered applications."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111827" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
+
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      (() => {
+        const theme = localStorage.getItem("portfolio-theme") || "dark";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-background text-foreground antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

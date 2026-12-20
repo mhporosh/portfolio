@@ -1,1 +1,91 @@
+<div align="center">
+
 # mhporosh.me
+
+**My personal portfolio: a Django REST API with a React + Tailwind CSS frontend.**
+
+Md. Mehedi Hasan Porash · Software Engineer · Backend Developer (Django)
+
+[![GitHub](https://img.shields.io/badge/GitHub-mhporosh-181717?logo=github)](https://github.com/mhporosh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Md.%20Mehedi%20Hasan%20Porash-0A66C2?logo=linkedin)](https://www.linkedin.com/in/md-mehedi-hasan-porosh)
+
+</div>
+
+![Homepage](docs/screenshots/home.png)
+
+## About
+
+I built this portfolio to showcase my projects, skills and education. It's also a full-stack project of
+its own. Every piece of content on the site — profile, projects, skills, education and activities — lives
+in a MySQL database and is served through a REST API that I built with Django REST Framework. The React
+frontend reads that API, so I update the site from the Django admin without touching code.
+
+## What's inside
+
+**Homepage**
+- Hero section with my photo, a typing animation and quick stats (projects, live demos, technologies)
+- Terminal-style card that shows my profile as JSON and a sample API call
+- About section with my professional summary
+- Selected projects, technical skills by category, and an education timeline with extra-curricular activities
+- Contact form; messages are saved to the database and appear in the admin
+
+**Projects page:** every project, with live search and filtering by technology
+
+**Project pages:** a detailed page for each project with highlights, tech stack, and source, model and
+live demo links
+
+**Also**
+- Dark and light themes
+- Responsive layout for mobile, tablet and desktop
+- Scroll reveal animations that respect the reduced-motion setting
+- Rate limiting and a bot trap on the contact form
+
+## Screenshots
+
+| Projects | Project details |
+| --- | --- |
+| ![Projects page](docs/screenshots/projects.png) | ![Project details](docs/screenshots/project-detail.png) |
+
+![Technical skills](docs/screenshots/skills.png)
+
+## Tech stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Backend** | Python, Django 5.2, Django REST Framework |
+| **Frontend** | React 18, Vite, React Router, Tailwind CSS, Lucide icons |
+| **Database** | MySQL |
+| **Admin** | Django admin |
+
+### Backend
+
+- **Django** handles the data models, the admin and media uploads (profile photo, CV, project images).
+- **Django REST Framework** serves the content as JSON:
+
+  | Method | Endpoint | Returns |
+  | --- | --- | --- |
+  | `GET` | `/api/portfolio/` | Profile, skills, projects, education and activities in one response |
+  | `GET` | `/api/projects/` | All published projects |
+  | `GET` | `/api/projects/<slug>/` | A single project |
+  | `POST` | `/api/contact/` | Saves a contact message |
+
+- Every edit is made in the **Django admin**: profile details, projects (including ordering and
+  visibility), skills, education and incoming messages.
+- The database connection is configured with a single `DATABASE_URL` setting.
+
+### Frontend
+
+- **React** with **React Router** for the pages, and one API request that loads all the content
+- **Tailwind CSS** with an OKLCH color theme for dark and light modes
+- Reusable components: project cards, skill badges, the terminal card and the contact form
+
+### Database
+
+- **MySQL**, with tables for the profile, skill categories and skills, projects and their highlights,
+  education, activities, and contact messages
+
+## Contact
+
+- **Email:** [porosh.diu.cse@gmail.com](mailto:porosh.diu.cse@gmail.com)
+- **GitHub:** [github.com/mhporosh](https://github.com/mhporosh)
+- **LinkedIn:** [linkedin.com/in/md-mehedi-hasan-porosh](https://www.linkedin.com/in/md-mehedi-hasan-porosh)
