@@ -1,10 +1,10 @@
 <div align="center">
 
-# mhporosh.me
+# Md. Mehedi Hasan Porash 
 
-**My personal portfolio: a Django REST API with a React + Tailwind CSS frontend.**
+Software Engineer · Backend Developer (Django)
 
-Md. Mehedi Hasan Porash · Software Engineer · Backend Developer (Django)
+### 🌐 [mhporosh.vercel.app](https://mhporosh.vercel.app/)
 
 [![GitHub](https://img.shields.io/badge/GitHub-mhporosh-181717?logo=github)](https://github.com/mhporosh)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Md.%20Mehedi%20Hasan%20Porash-0A66C2?logo=linkedin)](https://www.linkedin.com/in/md-mehedi-hasan-porosh)
@@ -17,8 +17,8 @@ Md. Mehedi Hasan Porash · Software Engineer · Backend Developer (Django)
 
 I built this portfolio to showcase my projects, skills and education. It's also a full-stack project of
 its own. Every piece of content on the site — profile, projects, skills, education and activities — lives
-in a MySQL database and is served through a REST API that I built with Django REST Framework. The React
-frontend reads that API, so I update the site from the Django admin without touching code.
+in a PostgreSQL database and is served through a REST API that I built with Django REST Framework. The
+React frontend reads that API, so I update the live site from the Django admin without touching code.
 
 ## What's inside
 
@@ -52,14 +52,17 @@ live demo links
 
 | Layer | Technologies |
 | --- | --- |
-| **Backend** | Python, Django 5.2, Django REST Framework |
+| **Backend** | Python, Django 5.2, Django REST Framework, Gunicorn, WhiteNoise |
 | **Frontend** | React 18, Vite, React Router, Tailwind CSS, Lucide icons |
-| **Database** | MySQL |
+| **Database** | PostgreSQL on Neon (production), MySQL (local development) |
+| **Media storage** | Cloudinary |
+| **Hosting** | Vercel (frontend), Render (API) |
 | **Admin** | Django admin |
 
 ### Backend
 
-- **Django** handles the data models, the admin and media uploads (profile photo, CV, project images).
+- **Django** handles the data models, the admin and media uploads (profile photo, CV, project images),
+  which are stored on **Cloudinary**.
 - **Django REST Framework** serves the content as JSON:
 
   | Method | Endpoint | Returns |
@@ -71,7 +74,9 @@ live demo links
 
 - Every edit is made in the **Django admin**: profile details, projects (including ordering and
   visibility), skills, education and incoming messages.
-- The database connection is configured with a single `DATABASE_URL` setting.
+- The database connection is configured with a single `DATABASE_URL` setting, so the same code runs on
+  MySQL locally and PostgreSQL in production.
+- In production it runs on **Gunicorn**, with **WhiteNoise** serving the admin's static files.
 
 ### Frontend
 
@@ -81,8 +86,20 @@ live demo links
 
 ### Database
 
-- **MySQL**, with tables for the profile, skill categories and skills, projects and their highlights,
-  education, activities, and contact messages
+- **PostgreSQL** (Neon) in production and **MySQL** in local development, with tables for the profile,
+  skill categories and skills, projects and their highlights, education, activities, and contact messages
+
+## Deployment
+
+| Part | Platform | URL |
+| --- | --- | --- |
+| Frontend | Vercel | [mhporosh.vercel.app](https://mhporosh.vercel.app/) |
+| REST API & admin | Render | [mhporosh-api.onrender.com/api/portfolio/](https://mhporosh-api.onrender.com/api/portfolio/) |
+| Database | Neon (PostgreSQL) | — |
+| Media files | Cloudinary | — |
+
+Every push to `main` redeploys the frontend and the API automatically, and database migrations run as
+part of the API build.
 
 ## Contact
 
