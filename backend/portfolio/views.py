@@ -14,6 +14,15 @@ from .serializers import (
 )
 
 
+class HealthView(APIView):
+    """Cheap wake-up/keep-alive check. Skips the database so Neon can still sleep."""
+
+    authentication_classes = []
+
+    def get(self, request):
+        return Response({"status": "ok"})
+
+
 def published_projects():
     return Project.objects.filter(is_published=True).prefetch_related("highlights")
 

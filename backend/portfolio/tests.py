@@ -33,6 +33,11 @@ class PortfolioApiTests(APITestCase):
         self.assertEqual(data["projects"][0]["tech_stack"], ["Python", "Django", "React"])
         self.assertEqual(data["projects"][0]["highlights"], ["First", "Second"])
 
+    def test_health_skips_database(self):
+        with self.assertNumQueries(0):
+            response = self.client.get(reverse("health"))
+        self.assertEqual(response.json(), {"status": "ok"})
+
     def test_unpublished_project_detail_is_404(self):
         self.assertEqual(self.client.get(reverse("project-detail", args=["hidden"])).status_code, 404)
         self.assertEqual(self.client.get(reverse("project-detail", args=["visible"])).status_code, 200)
