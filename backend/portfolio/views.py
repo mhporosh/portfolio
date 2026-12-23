@@ -15,7 +15,7 @@ from .serializers import (
 
 
 class HealthView(APIView):
-    """Cheap wake-up/keep-alive check. Skips the database so Neon can still sleep."""
+    """Cheap health check for Render. Skips the database so Neon can still sleep."""
 
     authentication_classes = []
 
