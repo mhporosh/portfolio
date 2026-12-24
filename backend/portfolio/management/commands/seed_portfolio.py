@@ -44,7 +44,7 @@ PROFILE = {
     "about": (
         "Recent Computer Science and Engineering graduate with a strong foundation in Python and "
         "backend development, built through hands-on academic and personal projects. Developed "
-        "full-stack web applications using Django, Django REST Framework, React and MySQL, and an "
+        "full-stack web applications using Django, Django REST Framework, React, PostgreSQL and MySQL, and an "
         "end-to-end deep learning project from data collection to model deployment on Hugging Face "
         "and Streamlit. Eager to start my career as a Software Engineer / Backend Developer, building "
         "scalable REST APIs while growing toward AI/ML-integrated applications development."
@@ -63,7 +63,19 @@ PROFILE = {
 
 # (category, icon, [(skill, highlighted), ...])
 SKILLS = [
-    ("Languages", "code", [("Python", True), ("JavaScript", False), ("SQL", False), ("C", False), ("C++", False), ("Java", False)]),
+    (
+        "Languages",
+        "code",
+        [
+            ("Python", True),
+            ("JavaScript", False),
+            ("TypeScript", False),
+            ("SQL", False),
+            ("C", False),
+            ("C++", False),
+            ("Java", False),
+        ],
+    ),
     (
         "Backend",
         "server",
@@ -72,12 +84,30 @@ SKILLS = [
             ("Django REST Framework", True),
             ("RESTful APIs", False),
             ("Django ORM", False),
+            ("Django Channels", False),
+            ("WebSockets", False),
             ("Authentication", False),
+            ("JWT", False),
             ("Role-Based Access Control", False),
         ],
     ),
-    ("Frontend", "layout", [("React", True), ("Tailwind CSS", False), ("Bootstrap", False), ("HTML", False), ("CSS", False)]),
-    ("Databases", "database", [("MySQL", True), ("Firebase", False), ("Relational Database Design", False)]),
+    (
+        "Frontend",
+        "layout",
+        [
+            ("React", True),
+            ("TanStack Query", False),
+            ("Tailwind CSS", False),
+            ("Bootstrap", False),
+            ("HTML", False),
+            ("CSS", False),
+        ],
+    ),
+    (
+        "Databases",
+        "database",
+        [("MySQL", True), ("PostgreSQL", False), ("Firebase", False), ("Relational Database Design", False)],
+    ),
     (
         "AI / ML",
         "brain",
@@ -105,6 +135,8 @@ SKILLS = [
             ("Render", False),
             ("Vercel", False),
             ("Netlify", False),
+            ("Neon", False),
+            ("Cloudinary", False),
             ("Jupyter Notebook", False),
         ],
     ),
@@ -144,6 +176,31 @@ PROJECTS = [
         ],
     },
     {
+        "slug": "basadekho",
+        "image_alt": "BasaDekho house search page in Bangla, with area, tenant type and bedroom filters above a to-let post",
+        "title": "BasaDekho: House Rental Platform for Bangladesh",
+        "subtitle": "From to-let post to monthly bills, in Bangla",
+        "summary": (
+            "Full-stack rental platform in Bangla where tenants search to-let posts, chat live with "
+            "landlords and send rent requests, and both sides manage the tenancy and monthly bills."
+        ),
+        "tech_stack": (
+            "Python, Django, Django REST Framework, React, TypeScript, PostgreSQL, "
+            "Django Channels (WebSockets), JWT, Tailwind CSS, TanStack Query, Cloudinary"
+        ),
+        "github_url": "https://github.com/mhporosh/basadekho",
+        "model_url": "",
+        "live_url": "https://basadekho.vercel.app/",
+        "highlights": [
+            "Built a full-stack rental platform that covers the whole flow: to-let posts and area-based search, "
+            "rent requests, the tenancy with its police-station tenant form, monthly bills and two-way reviews.",
+            "Added live chat with photos, typing indicators and read receipts, plus instant notifications, over "
+            "one authenticated WebSocket per user with Django Channels.",
+            "Protected tenant data with role-based access to each flat, encrypted NID and passport numbers, and "
+            "database constraints such as one running tenancy per flat and one bill per type per month.",
+        ],
+    },
+    {
         "slug": "pharmacy-management-system",
         "title": "Pharmacy Management System",
         "subtitle": "Full-stack inventory, sales and staff management",
@@ -167,7 +224,7 @@ PROJECTS = [
     {
         "slug": "smart-air-cargo",
         "image_alt": "Smart Air Cargo Services homepage hero: Moving the World, Air, Sea, Land",
-        "title": "Smart Air Cargo: Freight Forwarding Management System",
+        "title": "Smart Air Cargo - Freight Forwarding Management System",
         "subtitle": "Shipment, customer and cargo tracking for a freight forwarder",
         "summary": (
             "Cargo management system that centralizes a freight forwarder's shipment operations, "
@@ -177,6 +234,7 @@ PROJECTS = [
         "github_url": "",
         "model_url": "",
         "live_url": "https://smart-air-cargo.vercel.app/",
+        "is_featured": False,  # projects page only, not the homepage
         "highlights": [
             "Built a cargo management system for a freight forwarder, centralizing shipment operations, "
             "customers and cargo tracking.",
